@@ -131,6 +131,8 @@ nav button{font-size:13px}
 @keyframes rise{from{bottom:-20px;opacity:.9}to{bottom:105%;opacity:.15}}
 .dp{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #8fd3ff;margin:-5px;animation:dpo .35s ease-out forwards;pointer-events:none}
 @keyframes dpo{to{transform:rotate(var(--a)) translateX(54px) scale(.3);opacity:0}}
+.tgl input{width:30px;height:30px;margin:0;padding:0;flex:none}
+.tgl{background:var(--bg);border-radius:14px;padding:6px 8px}
 </style></head><body>
 <div id="app">
 <nav>
@@ -165,13 +167,17 @@ if(S.v<4){const m=S.tasks.find(t=>t.id==1);if(m&&m.s&&!m.s.some(q=>q.n.includes(
 if(S.v<5){S.tasks.forEach(t=>{if(t.id==1||t.id==3)t.sc=1;if(t.id==2){t.ns=1;t.q=1}if(t.id==5)t.u='16:00'});if(!S.tasks.some(t=>t.g))S.tasks.push({id:6,t:'JEU',e:'🎮',h:'12:00',d:ALL,g:1});S.v=5}
 if(S.v<6){S.tasks.forEach(t=>{if(t.id==5)t.u='18:00';if(t.id==4)t.pv=1});S.v=6}
 if(S.v<7){S.un=Math.max(S.un||4,7);S.v=7}
+if(S.v<8){S.ov=S.ov||{};Object.keys(S.skip||{}).forEach(k=>(S.skip[k]||[]).forEach(id=>{(S.ov[k]=S.ov[k]||{})[id]=false}));S.v=8}
+S.ov=S.ov||{};
 S.eq=S.eq||[];S.gm=S.gm||{};S.gi=S.gi||0;if(!S.un)S.un=4;S.ud=S.ud||{};S.skip=S.skip||{};save();
 const K=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const dn=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
 const VAC=[[20261017,20261101],[20261219,20270103],[20270220,20270307],[20270417,20270502],[20270506,20270507],[20270703,20270901]],FER=['1-1','5-1','5-8','7-14','8-15','11-1','11-11','12-25'];
 const SD=d=>{const n=dn(d);return [1,2,4,5].includes(d.getDay())&&!VAC.some(v=>n>=v[0]&&n<=v[1])&&!FER.includes((d.getMonth()+1)+'-'+d.getDate())&&n!=20270329&&n!=20270517};
 const EV=d=>(SD(d)?'🏫':'')+(d.getMonth()==11&&d.getDate()==25?'🎄':'')+(d.getMonth()==11&&d.getDate()==26?'🎂':'');
-const TF=(d,all)=>S.tasks.filter(t=>(t.sc?SD(d):t.ns?!SD(d):t.o?t.o==K(d):t.d.includes(d.getDay()))&&(all||!(S.skip[K(d)]||[]).includes(t.id))).sort((a,b)=>a.h<b.h?-1:1);
+const SCH=(t,d)=>t.sc?SD(d):t.ns?!SD(d):t.o?t.o==K(d):t.d.includes(d.getDay());
+const ON=(t,d)=>{const o=(S.ov||{})[K(d)];return o&&t.id in o?o[t.id]:SCH(t,d)};
+const TF=d=>S.tasks.filter(t=>ON(t,d)).sort((a,b)=>a.h<b.h?-1:1);
 const ST=d=>{const f=TF(d),x=S.done[K(d)]||{};return{n:f.length,d:f.filter(t=>x[t.id]).length,a:CNT(f,x)}};
 const OK='<b style="color:var(--ok);font-size:36px;line-height:1">✔</b>';
 const CNT=(f,x)=>f.reduce((a,t)=>a+(t.s?t.s.filter((m,j)=>x[t.id+'.'+j]).length:(x[t.id]?1:0)),0);
@@ -454,7 +460,7 @@ function parent(){
  return `<h1>PARENTS</h1>
  <div class="card"><button data-a="free" style="background:var(--ok)">🕐 OUVRIR L’HORLOGE LIBRE</button><button data-a="od">${S.ord?'🔒 ÉTAPES DANS L’ORDRE : OUI':'🔓 ÉTAPES DANS L’ORDRE : NON'}</button><button data-a="sl">${S.ls?'🔊 SON DES LETTRES : OUI':'🔇 SON DES LETTRES : NON'}</button><button data-a="sd">${S.snd?'🔊 SONS ET BRUITAGES : OUI':'🔇 SONS ET BRUITAGES : NON'}</button>
  <div class="row"><button data-a="pp" style="background:var(--a)">‹</button><span style="flex:1;text-align:center">PROCHAINES LETTRES : ${ORD[2*((S.prog||0)%13)]+ORD[2*((S.prog||0)%13)+1]}</span><button data-a="pn" style="background:var(--a)">›</button></div><div class="row"><span style="flex:1">🎵 ${S.song?esc(S.song):'Aucune chanson'}</span>${S.song?'<button data-a="sx">✕</button>':''}</div><input id="fs" type="file" accept="audio/*"><small>Chanson jouée pendant le spectacle de l’éléphant (ton propre fichier audio).</small><button data-a="sk2" style="background:#888">⏭ PASSER LES LETTRES AUJOURD’HUI</button><button data-a="rs" style="background:var(--warn)">↺ RECOMMENCER LA JOURNÉE</button></div>
- <div class="card"><b>AUJOURD’HUI</b>${TF(T,1).map(t=>`<div class="row"><span style="flex:1">${esc(t.t)} · ${t.h}</span><button data-a="sk" data-i="${t.id}" style="width:auto;padding:8px 14px;background:${sk.includes(t.id)?'var(--ok)':'#d9534f'}">${sk.includes(t.id)?'REMETTRE':'RETIRER'}</button></div>`).join('')}</div>
+ <div class="card"><b>AUJOURD’HUI SEULEMENT</b><br><small>Coche ce qu’Eden doit faire aujourd’hui. Le planning habituel ne change pas.</small>${S.tasks.slice().sort((a,b)=>a.h<b.h?-1:1).map(t=>{const on=ON(t,T),df=SCH(t,T);return `<label class="row tgl"><input type="checkbox" data-a="tg" data-i="${t.id}" ${on?'checked':''}><span style="flex:1">${pc(t)} ${esc(t.t)}${t.g?'':' · '+t.h}<br><small>${on!=df?(on?'✚ ajouté aujourd’hui':'✖ retiré aujourd’hui'):(df?'prévu':'pas prévu aujourd’hui')}</small></span></label>`}).join('')}<button data-a="tgr" style="background:#888">↺ REVENIR AU PLANNING HABITUEL</button></div>
  <div class="card"><b>TOUTES LES ÉTAPES</b>${S.tasks.slice().sort((a,b)=>a.h<b.h?-1:1).map(t=>`<div class="row"><span class="p" style="width:48px;height:48px;font-size:32px">${pc(t)}</span><span style="flex:1">${esc(t.t)} · ${t.h}<br><small>${dt(t)}${t.big?' · gros bravo':''}${t.s?' · '+t.s.length+' missions':''}</small></span><button data-a="ed" data-i="${t.id}" style="background:var(--a)">✏️</button><button data-a="del" data-i="${t.id}" aria-label="Supprimer">✕</button></div>`).join('')}</div>
  <div class="card"><b>${EDT?'MODIFIER':'AJOUTER'}</b><button data-a="rdv" style="background:var(--warn)">🚗 NOUVEAU RDV (SORTIE)</button><input id="fn" placeholder="Nom (ex : DENTISTE)"><input id="fe" placeholder="Pictogramme (emoji)" maxlength="4"><input id="fh" type="time" value="08:00"><input id="fo" type="date"><small>Date (une seule fois). Vide = les jours cochés.</small>
  <textarea id="fm" rows="6" placeholder="Missions, une par ligne (ex : 🚽 FAIRE PIPI). Mets ? au début si facultatif. Vide = une seule case."></textarea><input id="fp" type="file" accept="image/*"><small>Photo perso (remplace le pictogramme)</small>
@@ -490,6 +496,8 @@ document.addEventListener('click',e=>{
  else if(a=='cu')cuckoo(2)
  else if(a=='sx')idb('del').then(()=>{S.song='';save();render()})
  else if(a=='play'){V='play';PCs=null;render()}
+ else if(a=='tg'){const T=new Date(),k=K(T),t=S.tasks.find(t=>t.id==i);if(t){const o=S.ov[k]=S.ov[k]||{};if(b.checked==SCH(t,T))delete o[i];else o[i]=b.checked;if(!Object.keys(o).length)delete S.ov[k];save();render()}}
+ else if(a=='tgr'){delete S.ov[K(new Date())];save();render()}
  else if(a=='pk'){const j=S.pk.indexOf(i);if(j>=0){if(S.pk.length>1)S.pk.splice(j,1)}else if(S.pk.length<12)S.pk.push(i);save();render()}
  else if(a=='calm'||a=='gear'||a=='sand'){V=a;render()}
  else if(a=='flip'){if(SFL)SFL()}
