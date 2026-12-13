@@ -1,0 +1,20 @@
+LA PENDULE DES ANIMAUX - application installable (fonctionne sans connexion)
+
+1) Mettre l'appli en ligne (gratuit, 2 minutes, depuis un ordinateur) :
+   - Ouvrir https://app.netlify.com/drop
+   - Glisser tout le dossier (ou ce fichier zip) dans la zone.
+   - Netlify donne une adresse du type https://xxxx.netlify.app
+2) Sur la tablette d'Eden, ouvrir cette adresse :
+   - iPad : Safari > Partager > Sur l'ecran d'accueil
+   - Android : Chrome > menu > Installer l'application
+3) Ouvrir l'appli depuis l'icone. Elle marche ensuite sans internet.
+
+Important : les donnees (planning, photos, progression) restent sur l'appareil.
+Faire les reglages (etapes, photos, chanson) directement sur la tablette d'Eden.
+Pour bloquer la tablette sur l'appli : Acces guide (iPad) ou epinglage d'ecran (Android).
+
+--- Version 9 ---
+- Réglages parents > "ÉTAPES HABITUELLES" : diagnostic + bouton "Restaurer les étapes habituelles".
+- Formulaire d'étape : nouveau menu "jours d'école seulement" / "jours sans école".
+- Une nouvelle horloge (13 designs) chaque jour d'école.
+Remplacer index.html, sw.js, manifest.webmanifest, LISEZMOI.txt dans le dépôt (garder les icônes déjà présentes).
